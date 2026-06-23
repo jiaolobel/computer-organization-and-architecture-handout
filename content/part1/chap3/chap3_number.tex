@@ -1,0 +1,120 @@
+\chapter{数的表示和运算}
+
+\section{定点数表示和运算}
+
+\subsection{模2小数和符号约定}
+
+\begin{equation}
+    |X| \leq 1
+\end{equation}
+
+真值$X$的表示形式为
+\begin{equation}
+    X = \pm 0.x_{1}x_{2} \dots x_{n}
+\end{equation}
+其中数值位$x_{1}, x_{2}, \dots, x_{n} \in \left\{0, 1\right\}$。
+
+各种码制$\left[X\right]_{\text{原/反/补}}$的表示形式为
+\begin{equation}
+    \left[X\right]_{\text{原/反/补}} = x_{0}.x_{1}x_{2} \dots x_{n}
+\end{equation}
+其中符号位$x_{0} \in \left\{0, 1\right\}$，数值位$x_{1}, x_{2}, \dots, x_{n} \in \left\{0, 1\right\}$
+
+\subsection{定点小数的表示和运算}
+
+原码定义为
+\begin{equation}
+    \signmag{X} = \left\{
+        \begin{aligned}
+            &X, &0 \leq X \leq 1 - 2^{-n}; \\
+            &1 - X = 1 + |X|, &-(1 - 2^{-n}) \leq X \leq 0.
+        \end{aligned}
+    \right.
+\end{equation}
+
+转换规则：正数的原码形式是其本身（$0.x_1 x_2 \dots x_n$），负数的原码形式是符号位为1、数值位为其绝对值，因为
+\begin{equation}
+    \begin{aligned}
+        \signmag{X} &= 1 - X \\
+            &= 1 - (-0.x_1 x_2 \dots x_n) \\
+            &= 1.x_1 x_2 \dots x_n. 
+    \end{aligned}
+\end{equation}
+
+反码定义为
+\begin{equation}
+    \onescompl{X} = \left\{
+        \begin{aligned}
+            &X, &0 \leq X \leq 1 - 2^{-n}; \\
+            &2 - 2^{-n} + X, &-(1 - 2^{-n}) \leq X \leq 0.
+        \end{aligned}
+    \right.
+\end{equation}
+
+转换规则：正数的反码形式是其本身（$0.x_1 x_2 \dots x_n$），负数的原码形式是符号位为1、数值位为其绝对值逐位翻转，因为
+\begin{equation}
+    \begin{aligned}
+        \signmag{X} &= 2 - 2^{-n} + X \\
+            &= 10.0\dots0B - 0.0\dots01B + X \\
+            &= 1.1\dots1 - 0.x_1 x_2 \dots x_n
+    \end{aligned}
+\end{equation}
+其中
+\begin{equation}
+    1 - x_{i} = \left\{
+        \begin{aligned}
+            &1, & x_i = 0; \\
+            &0, & x_i = 1. 
+        \end{aligned}
+    \right.
+\end{equation}
+即 $1 - x_{i} = \bar{x}_i$, 因此有
+\begin{equation}
+    \signmag{X} = 1.\bar{x}_1 \bar{x}_2 \dots \bar{x}_n.
+\end{equation}
+即转换规则“符号位为1、数值位为其绝对值逐位翻转”。
+
+补码定义为
+\begin{equation}
+    \twoscompl{X} = \left\{
+        \begin{aligned}
+            &X, &0 \leq X \leq 1 - 2^{-n}; \\
+            &2 + X = 2 - |X|, &-1 \leq X < 0.
+        \end{aligned}
+    \right.
+\end{equation}
+
+转换规则：正数的反码形式是其本身（$0.x_1 x_2 \dots x_n$），负数的原码形式是符号位为1、数值位为其绝对值逐位翻转后末尾加1，因为
+\begin{equation}
+    \begin{aligned}
+        \twoscompl{X} &= 2 + X \\
+            &= 10.0\dots0B + X \\
+            &= 1.1\dots1 + 0.0\dots01B - 0.x_1 x_2 \dots x_n
+    \end{aligned}
+\end{equation}
+其中
+\begin{equation}
+    1 - x_{i} = \left\{
+        \begin{aligned}
+            &1, & x_i = 0; \\
+            &0, & x_i = 1. 
+        \end{aligned}
+    \right.
+\end{equation}
+即 $1 - x_{i} = \bar{x}_i$, 因此有
+\begin{equation}
+    \twoscompl{X} = 1.\bar{x}_1 \bar{x}_2 \dots \bar{x}_n + 0.0\dots01B. 
+\end{equation}
+即转换规则“符号位为1、数值位为其绝对值逐位翻转”。
+
+有时也写作
+\begin{equation}
+    \twoscompl{X} = 1.\bar{x}_1 \bar{x}_2 \dots \bar{x}_n + 2^{-n}. 
+\end{equation}
+
+
+\section{浮点数表示和运算}
+
+\input{content/part1/chap3/secx_twoscompl.tex}
+
+\input{content/part1/chap3/twoscompl_multiplication.tex}

@@ -1,0 +1,78 @@
+\chapter{计算机逻辑部件}
+
+\section{1位半加器}
+
+{\kaishu 对于任意复杂的组合逻辑电路，都可以利用命题公式和各种逻辑元件所共有的二值特性，将其转换为命题逻辑问题。通过命题公式的逻辑等价演算，得到最优化的数字逻辑电路。}
+
+步骤：
+\begin{enumerate}
+    \item 写出真值表
+    \item 将输入视为命题变量
+    \item 得主析取范式（成真赋值）
+    \item 等价演算（利用命题定律和推理定律）
+    \item 得延迟时间最小或复杂度最小的逻辑电路
+\end{enumerate}
+
+真值表为
+
+逻辑函数为
+\begin{equation}
+    H_{n} = \underbrace{X_{n}\bar{Y}_{n} + \bar{X}_{n}Y_{n}}_{\text{极小项析取}} = X_n \oplus Y_n.
+\end{equation}
+
+\section{1位全加器}
+
+考虑进位的加法器。
+
+全加和$F_n$逻辑函数为
+\begin{equation}
+    \begin{aligned}
+        F_n &= \underbrace{\bar{X}_n \bar{Y}_n C_{n - 1} + \bar{X}_n Y_n \bar{C}_{n - 1} + X_n \bar{Y}_n \bar{C}_{n - 1} + X_n Y_n C_{n - 1}}_{\text{极小项析取}} \\
+            &= \bar{X}_n \cdot \underbrace{(\bar{Y}_n C_{n - 1} + Y_n \bar{C}_{n - 1})}_{Y_n \oplus C_{n-1}} + X_n \cdot \underbrace{(\bar{Y}_n \bar{C}_{n - 1} + Y_n C_{n - 1})}_{\bar{Y_n \oplus C_{n-1}}} \\
+            &= \bar{X}_n \cdot (Y_n \oplus C_{n-1}) + X_n \cdot (\bar{Y_n \oplus C_{n-1}}) \\
+            &= X_n \oplus Y_n \oplus C_{n-1}.
+    \end{aligned}
+\end{equation}
+进位位$C_n$逻辑函数为
+\begin{equation}
+    \begin{aligned}
+        C_n &= \underbrace{\bar{X}_n Y_n C_{n - 1} + X_n \bar{Y}_n C_{n - 1} + X_n Y_n \bar{C}_{n - 1} + X_n Y_n C_{n - 1}}_{\text{极小项析取}} \\
+            &= \underbrace{(\bar{X}_n Y_n + X_n \bar{Y}_n)}_{X_n \oplus Y_n} \cdot C_{n - 1} + X_n Y_n \underbrace{(\bar{C}_{n - 1} + C_{n - 1})}_{1} \\
+            &= (X_n \oplus Y_n) \cdot C_{n - 1} + X_n Y_n.
+    \end{aligned}
+\end{equation}
+$C_n$逻辑函数的另一种形式为
+\begin{equation}
+    \begin{aligned}
+        C_n &= \bar{X}_n Y_n C_{n - 1} + X_n \bar{Y}_n C_{n - 1} + X_n Y_n \bar{C}_{n - 1} + X_n Y_n C_{n - 1} \\
+            &= \bar{X}_n Y_n C_{n - 1} + \underbrace{X_n Y_n C_{n - 1}}_{\text{幂等补充}} + X_n \bar{Y}_n C_{n - 1} + \underbrace{X_n Y_n C_{n - 1}}_{\text{幂等补充}} + X_n Y_n \bar{C}_{n - 1} + X_n Y_n C_{n - 1} \\
+            &= Y_n C_{n-1} + X_n C_{n - 1} + X_n Y_n \\
+            &= (X_n + Y_n) \cdot C_{n - 1} + X_n Y_n.
+    \end{aligned}
+\end{equation}
+
+\section{串行进位加法器}
+
+\section{超前进位加法器（先行进位加法器）}
+
+考虑
+\begin{equation}
+    \begin{aligned}
+        C_n &= X_n Y_n + (X_n + Y_n) \cdot C_{n - 1} \\ 
+            &= X_n Y_n + (X_n + Y_n) \cdot (X_{n - 1} Y_{n - 1} + (X_{n - 1} + Y_{n - 1}) \cdot C_{n - 2}) \\
+            &= X_n Y_n + (X_n + Y_n) \cdot X_{n - 1} Y_{n - 1} + (X_n + Y_n) \cdot (X_{n - 1} + Y_{n - 1}) \cdot C_{n - 2} \\
+            &= \dots \\
+            &= X_n Y_n + (X_n + Y_n) \cdot X_{n - 1} Y_{n - 1} + (X_n + Y_n) \cdot (X_{n - 1} + Y_{n - 1}) \cdot X_{n - 2} Y_{n - 2} \\
+            &\qquad + \dots + (X_n + Y_n) \cdot (X_{n - 1} + Y_{n - 1}) \dots (X_1 + Y_1) C_0.
+    \end{aligned}
+\end{equation}
+
+记
+\begin{equation}
+    P_i = X_i + Y_i
+\end{equation}
+为进位传递函数（进位位$C_{i - 1}$被传递，当$P_i = 1$时），记
+\begin{equation}
+    G_i = X_i Y_i
+\end{equation}
+为进位产生函数（进位位$C_i = 1$，当$G_i = 1$时）.

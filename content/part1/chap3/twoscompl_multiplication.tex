@@ -1,0 +1,49 @@
+
+\section{定点补码一位乘法}
+
+\begin{proof}
+    (1) $X, Y \geq 0$时, 我们有
+    \begin{equation}
+        \begin{aligned}
+            \twoscompl{X \cdot Y} &= \twoscompl{X \cdot 0.y_{1}y_{2}\dots y_{n}} \\
+                &= \twoscompl{\sum_{i = 1}^{n} X \cdot y_{i} \cdot 2^{-i}} \\
+                &= \sum_{i = 1}^{n} \twoscompl{X \cdot y_{i} \cdot 2^{-i}} \\
+                &= \sum_{i = 1}^{n} \twoscompl{X} \cdot y_{i} \cdot 2^{-i} \\
+                &= \twoscompl{X} \sum_{i = 1}^{n} \cdot y_{i} \cdot 2^{-i} \\
+                &= \twoscompl{X} \cdot 0.y_{1}y_{2}\dots y_{n} \\
+                &= \twoscompl{X} \cdot \twoscompl{Y},
+        \end{aligned}
+    \end{equation}
+    即我们有
+    \begin{equation}
+        \twoscompl{X \cdot Y} = \twoscompl{X} \cdot \twoscompl{Y}
+    \end{equation}
+    对$X, Y \geq 0$成立;
+    
+    (2) $X \geq 0, Y < 0$时, 我们交换$X, Y$, 可使用(1)说明;
+    
+    (3) $X < 0, Y \geq 0$时, 与(1)类似;
+    
+    (4) $X, Y < 0$时, 我们有
+    \begin{equation}
+        \begin{aligned}
+            \twoscompl{X \cdot Y} &= \twoscompl{(-X) \cdot (-Y)} \\
+                &= \twoscompl{-X} \cdot \twoscompl{-Y} \\
+                &= \twoscompl{-X} \cdot \left(\bar{\twoscompl{Y}} + 2^{-n}\right) \\
+                &= \twoscompl{-X} \cdot \left( 1 - 0.y_{1}y_{2}\dots y_{n} \right) \\
+                &= \twoscompl{-X} - \twoscompl{-X} \cdot 0.y_{1}y_{2}\dots y_{n} \\
+                &= \twoscompl{X} \cdot 0.y_{1}y_{2}\dots y_{n} - \twoscompl{X},
+        \end{aligned}
+    \end{equation}
+    此时我们有
+    \begin{equation}
+        \twoscompl{X \cdot Y} = \twoscompl{X} \cdot 0.y_{1}y_{2}\dots y_{n} - \twoscompl{X}
+    \end{equation}
+    对$X, Y < 0$成立.
+
+    综上, 我们有
+    \begin{equation}
+        \twoscompl{X \cdot Y} = \twoscompl{X} \cdot 0.y_{1}y_{2}\dots y_{n} - \twoscompl{X} \cdot y_{0}
+    \end{equation}
+    成立.
+\end{proof}
